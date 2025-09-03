@@ -1,0 +1,19 @@
+﻿@model LibraryApp.Models.Book
+@{
+    ViewData["Title"] = "Delete Book";
+}
+
+<div class="card card-shadow">
+    <div class="card-body">
+        <h4 class="mb-3">Delete “@Model.Title”?</h4>
+        <p class="text-muted mb-4">This action cannot be undone.</p>
+
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="Id" />
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> Delete</button>
+                <a class="btn btn-ghost" asp-action="Index">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>

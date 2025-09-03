@@ -1,0 +1,126 @@
+﻿@model IEnumerable<LibraryApp.Models.Book>
+@{
+    ViewData["Title"] = "Books";
+    var q = ViewBag.Q as string ?? "";
+    var status = ViewBag.Status as string ?? "";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="page-title m-0">Books</h1>
+    <a class="btn btn-success" href="/Books/Create"><i class="bi bi-plus-lg"></i> Add Book</a>
+</div>
+
+<div class="card card-shadow mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-2 align-items-center">
+            <div class="col-md-7">
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input name="q" value="@q" class="form-control" placeholder="title / author / genre / tags" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-funnel"></i></span>
+                    <select name="status" class="form-select">
+                        <option value="" selected="@(status=="")">All</option>
+                        <option value="available" selected="@(status=="available")">Available</option>
+                        <option value="out" selected="@(status=="out")">Checked out</option>
+
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-2 text-end">
+                <div class="toolbar">
+                    <button class="btn btn-primary"><i class="bi bi-search"></i> Search</button>
+                    <a class="btn btn-ghost" href="/Books">Reset</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="empty-state">
+        <div class="fs-5 mb-2">No books found</div>
+        <div class="mb-3">Try another search or add a new book.</div>
+        <a class="btn btn-success" href="/Books/Create"><i class="bi bi-plus-lg"></i> Add Book</a>
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th style="min-width:220px">Title</th>
+                    <th>Author</th>
+                    <th>Genre</th>
+                    <th>Tags</th>
+                    <th>Status</th>
+                    <th>Due</th>
+                    <th class="text-end" style="width:90px"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var b in Model)
+                {
+                    <tr>
+                        <td class="fw-semibold">@b.Title</td>
+                        <td>@b.Author</td>
+                        <td>@b.Genre</td>
+                        <td>@b.Tags</td>
+                        <td>
+                            @if (b.IsCheckedOut)
+                            {
+                                <span class="badge badge-pill badge-out">Checked out</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-pill badge-available">Available</span>
+                            }
+                        </td>
+                        <td>@(b.DueDate?.ToString("yyyy-MM-dd") ?? "-")</td>
+                        <td class="text-end table-actions">
+                            <div class="dropdown">
+                                <button class="btn btn-ghost dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="bi bi-three-dots-vertical"></i>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li><a class="dropdown-item" href="/Books/Details/@b.Id"><i class="bi bi-eye"></i> Details</a></li>
+                                    <li><a class="dropdown-item" href="/Books/Edit/@b.Id"><i class="bi bi-pencil"></i> Edit</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    @if (!b.IsCheckedOut)
+                                    {
+                                        <li>
+                                            <form method="post" action="/Books/Checkout/@b.Id">
+                                                <input type="hidden" name="borrower" value="Guest" />
+                                                <button class="dropdown-item"><i class="bi bi-box-arrow-right"></i> Check-out</button>
+                                            </form>
+                                        </li>
+                                    }
+                                    else
+                                    {
+                                        <li>
+                                            <form method="post" action="/Books/Checkin/@b.Id">
+                                                <button class="dropdown-item"><i class="bi bi-box-arrow-in-left"></i> Check-in</button>
+                                            </form>
+                                        </li>
+                                    }
+                                    <li>
+                                        <form method="post" action="/Books/EnrichAi/@b.Id">
+                                            <button class="dropdown-item"><i class="bi bi-magic"></i> AI Enrich</button>
+                                        </form>
+                                    </li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item text-danger" href="/Books/Delete/@b.Id"><i class="bi bi-trash"></i> Delete</a></li>
+                                </ul>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

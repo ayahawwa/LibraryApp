@@ -1,0 +1,100 @@
+/* --- Soft theme & spacing --- */
+:root {
+    --card-radius: 16px;
+    --btn-radius: 12px;
+}
+
+.container {
+    max-width: 1100px;
+}
+
+.page-title {
+    font-weight: 700;
+    letter-spacing: .2px;
+}
+
+.card {
+    border-radius: var(--card-radius);
+    border: 1px solid #eceff3;
+}
+
+.card-shadow {
+    box-shadow: 0 6px 24px rgba(16,24,40,.06);
+}
+
+.table thead th {
+    font-weight: 600;
+    color: #475467;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.table tbody tr {
+    vertical-align: middle;
+}
+
+    .table tbody tr + tr td {
+        border-top-color: #f1f3f5;
+    }
+
+.badge-pill {
+    border-radius: 999px;
+    padding: .35rem .65rem;
+    font-weight: 600;
+}
+
+.badge-available {
+    background: #e9f8ef;
+    color: #157347;
+}
+
+.badge-out {
+    background: #fff3cd;
+    color: #a36f00;
+}
+
+.btn {
+    border-radius: var(--btn-radius);
+}
+
+.btn-ghost {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+}
+
+.input-group .input-group-text {
+    border-radius: 10px 0 0 10px;
+}
+
+.form-floating > .form-control, .form-floating > textarea {
+    border-radius: 12px;
+}
+
+.empty-state {
+    border: 1px dashed #e5e7eb;
+    border-radius: 14px;
+    padding: 2rem;
+    text-align: center;
+    color: #6b7280;
+}
+
+.toolbar {
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+}
+
+.table-actions .dropdown-menu {
+    min-width: 9rem;
+}
+/* Layout polish */
+.container {
+    max-width: 1100px;
+}
+
+.navbar .nav-link.active {
+    font-weight: 600;
+}
+
+footer {
+    font-size: .95rem;
+}

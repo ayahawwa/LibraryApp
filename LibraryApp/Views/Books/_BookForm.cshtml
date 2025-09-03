@@ -1,0 +1,59 @@
+﻿@model LibraryApp.Models.Book
+@* Shared fields only. No <form> tag here. *@
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="form-floating">
+            <input asp-for="Title" class="form-control" placeholder="Title" />
+            <label asp-for="Title"></label>
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-floating">
+            <input asp-for="Author" class="form-control" placeholder="Author" />
+            <label asp-for="Author"></label>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mt-2">
+    <div class="col-md-4">
+        <div class="form-floating">
+            <input asp-for="Genre" class="form-control" placeholder="Genre" />
+            <label asp-for="Genre"></label>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-floating">
+            <input asp-for="Tags" class="form-control" placeholder="Tags" />
+            <label asp-for="Tags"></label>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-floating">
+            <input asp-for="Borrower" class="form-control" placeholder="Borrower" />
+            <label asp-for="Borrower"></label>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mt-2">
+    <div class="col-md-6">
+        <div class="form-check mt-3">
+            <input class="form-check-input" asp-for="IsCheckedOut" />
+            <label class="form-check-label" asp-for="IsCheckedOut">Checked out</label>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-floating">
+            <input asp-for="DueDate" type="date" class="form-control" />
+            <label asp-for="DueDate"></label>
+        </div>
+    </div>
+</div>
+
+<div class="form-floating mt-3">
+    <textarea asp-for="Summary" class="form-control" style="height:120px"></textarea>
+    <label asp-for="Summary"></label>
+</div>
